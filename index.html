@@ -1,0 +1,888 @@
+<div id="awaken-light-os">
+
+    <style>
+        #awaken-light-os {
+            --bg-light: #f9fbfd;
+            --panel-card: #ffffff;
+            --border-line: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --accent-crimson: #e11d48;
+            --accent-indigo: #4f46e5;
+            --accent-sky: #0284c7;
+            --grad-light: linear-gradient(135deg, #e11d48, #4f46e5);
+            
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            border-radius: 16px;
+            padding: 12px;
+            margin: 15px auto;
+            max-width: 1100px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-line);
+        }
+
+        #awaken-light-os * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* --- LANDING STAGE --- */
+        #awaken-light-os #setup-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 450px;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        #awaken-light-os .brand-title {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 3rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            background: var(--grad-light);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        #awaken-light-os .brand-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        #awaken-light-os .setup-card {
+            background: var(--panel-card);
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        #awaken-light-os .setup-card h2 {
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        #awaken-light-os .grid-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        #awaken-light-os .profile-btn {
+            background: var(--bg-light);
+            border: 1px solid var(--border-line);
+            padding: 0.85rem;
+            border-radius: 8px;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        #awaken-light-os .profile-btn:hover {
+            border-color: var(--accent-indigo);
+            background: #f1f5f9;
+        }
+
+        /* --- APP WORKSPACE STAGE --- */
+        #awaken-light-os #app-workspace { display: none; }
+
+        #awaken-light-os .split-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: 600px;
+        }
+
+        #awaken-light-os .sidebar-menu {
+            background: #ffffff;
+            border-right: 1px solid var(--border-line);
+            padding: 1.25rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #awaken-light-os .menu-logo {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.25rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            padding-left: 0.5rem;
+        }
+
+        #awaken-light-os .section-lbl {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin: 0.85rem 0 0.3rem 0.5rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        #awaken-light-os .menu-group { display: flex; flex-direction: column; gap: 0.2rem; }
+
+        #awaken-light-os .menu-link {
+            display: block;
+            padding: 0.5rem 0.65rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border-left: 3px solid transparent;
+        }
+
+        #awaken-light-os .menu-link:hover, #awaken-light-os .menu-link.active {
+            color: var(--text-dark);
+            background: #f1f5f9;
+        }
+
+        #awaken-light-os .menu-link.active {
+            border-left-color: var(--accent-crimson);
+            font-weight: 500;
+        }
+
+        #awaken-light-os .content-view { padding: 1.5rem 2rem; background: #fafafa; }
+        #awaken-light-os .panel-section { display: none; }
+        #awaken-light-os .panel-section.active { display: block; }
+
+        #awaken-light-os .view-title-block {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-line);
+            padding-bottom: 0.75rem;
+        }
+
+        #awaken-light-os .view-title-block h1 {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+        }
+
+        #awaken-light-os .view-title-block p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        /* --- STRUCTURAL WIDGET CARDS --- */
+        #awaken-light-os .card-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        #awaken-light-os .app-card {
+            background: var(--panel-card);
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        #awaken-light-os .app-card h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        #awaken-light-os .quote-box {
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 0.85rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent-indigo);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: var(--text-dark);
+        }
+
+        #awaken-light-os .metric-bar { margin-bottom: 0.85rem; }
+        #awaken-light-os .metric-lbl {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        #awaken-light-os .track-line {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        #awaken-light-os .fill-line {
+            height: 100%;
+            background: var(--grad-light);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        #awaken-light-os .stack-container { display: flex; flex-direction: column; gap: 0.85rem; }
+
+        #awaken-light-os .input-node {
+            background: var(--bg-light);
+            border: 1px solid var(--border-line);
+            border-radius: 8px;
+            padding: 0.85rem;
+        }
+
+        #awaken-light-os .input-node label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--accent-crimson);
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        #awaken-light-os .input-node input, 
+        #awaken-light-os .input-node textarea, 
+        #awaken-light-os .input-node select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        #awaken-light-os .list-item {
+            background: #ffffff;
+            border: 1px solid var(--border-line);
+            padding: 0.65rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        #awaken-light-os .row-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.15rem 0.3rem;
+            font-size: 0.75rem;
+        }
+
+        #awaken-light-os .row-btn:hover { color: var(--text-dark); }
+
+        #awaken-light-os .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        #awaken-light-os .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-indigo);
+            cursor: pointer;
+        }
+
+        #awaken-light-os .submit-btn {
+            background: var(--text-dark);
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.15s ease;
+        }
+
+        #awaken-light-os .submit-btn:hover { background: var(--accent-indigo); }
+        #awaken-light-os .output-box { background: #f0fdf4; border: 1px dashed #bbf7d0; border-radius: 12px; padding: 1.25rem; }
+        #awaken-light-os .status-info { font-size: 0.75rem; color: var(--text-muted); text-align: center; padding-top: 0.75rem; border-top: 1px solid var(--border-line); }
+
+        @media (max-width: 800px) {
+            #awaken-light-os .split-layout { grid-template-columns: 1fr; }
+            #awaken-light-os .sidebar-menu { border-right: none; border-bottom: 1px solid var(--border-line); }
+            #awaken-light-os .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <div id="setup-screen">
+        <div class="brand-title">Awaken</div>
+        <div class="brand-subtitle">System Framework OS</div>
+        <div class="setup-card">
+            <h2>Select target optimization profile focus:</h2>
+            <div class="grid-select">
+                <button class="profile-btn" onclick="startApp('Stuck')">Stuck / Pivot</button>
+                <button class="profile-btn" onclick="startApp('Burned Out')">Exhaustion Reset</button>
+                <button class="profile-btn" onclick="startApp('Building Discipline')">High Optimization</button>
+                <button class="profile-btn" onclick="startApp('Starting Over')">Identity Redesign</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-workspace">
+        <div class="split-layout">
+            
+            <sidebar class="sidebar-menu">
+                <div>
+                    <div class="menu-logo">Awaken OS</div>
+                    <div class="menu-scroll">
+                        <span class="section-lbl">Analytics</span>
+                        <div class="menu-group">
+                            <a class="menu-link active" onclick="goView('dashboard', this)">Control Center</a>
+                        </div>
+                        
+                        <span class="section-lbl">Framework Labs</span>
+                        <div class="menu-group">
+                            <a class="menu-link" onclick="goView('decision', this)">1. Decision Core</a>
+                            <a class="menu-link" onclick="goView('nac', this)">2. Neural Tuning</a>
+                            <a class="menu-link" onclick="goView('beliefs', this)">3. Belief Map</a>
+                            <a class="menu-link" onclick="goView('state', this)">4. State Simulator</a>
+                            <a class="menu-link" onclick="goView('values', this)">5. Values Hierarchy</a>
+                            <a class="menu-link" onclick="goView('rules', this)">6. Rules Matrix</a>
+                            <a class="menu-link" onclick="goView('identity', this)">7. Identity Studio</a>
+                            <a class="menu-link" onclick="goView('needs', this)">8. Six Human Needs</a>
+                            <a class="menu-link" onclick="goView('goals', this)">9. Goal Blueprint</a>
+                            <a class="menu-link" onclick="goView('conditioning', this)">10. Habit Loops</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="status-info">
+                    Focus Mode: <strong id="state-tag" style="color:var(--accent-indigo);">Standard</strong>
+                </div>
+            </sidebar>
+
+            <main class="content-view">
+
+                <div id="panel-dashboard" class="panel-section active">
+                    <div class="view-title-block">
+                        <h1 id="panel-header-title">Transformation Control Center</h1>
+                        <p>Track your physiological alignment indices and implementation profiles.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="app-card">
+                            <h3>Active Calibration Baselines</h3>
+                            <div style="margin-top: 0.75rem;">
+                                <div class="metric-bar">
+                                    <div class="metric-lbl"><span>Neuro-Associative Linkages</span><span id="txt-nac">50%</span></div>
+                                    <div class="track-line"><div class="fill-line" id="line-nac" style="width: 50%"></div></div>
+                                </div>
+                                <div class="metric-bar">
+                                    <div class="metric-lbl"><span>Identity Integration Continuity</span><span id="txt-identity">35%</span></div>
+                                    <div class="track-line"><div class="fill-line" id="line-identity" style="width: 35%"></div></div>
+                                </div>
+                                <div class="metric-bar">
+                                    <div class="metric-lbl"><span>State Resilience Factor</span><span id="txt-state">60%</span></div>
+                                    <div class="track-line"><div class="fill-line" id="line-state" style="width: 60%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="app-card output-box" style="text-align: center; background:#f0fdfa;">
+                            <h4 style="margin-bottom: 0.25rem; color:var(--text-dark);">Core Operating Objective</h4>
+                            <p style="font-size:0.8rem; color:var(--text-muted);" id="core-directive-txt">Parsing framework parameters...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-decision" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>The Force of Decision</h1>
+                        <p>"It is in your moments of decision that your destiny is shaped." True commitments eliminate alternatives.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="stack-container">
+                            <div class="quote-box">Decisions are not wishes. True commitment routes cognitive energy immediately into a distinct first execution layer.</div>
+                            <div class="input-node">
+                                <label>Delayed Strategic Decision</label>
+                                <input type="text" id="in-dec-title" placeholder="e.g., Launching clean food production MVP pipeline.">
+                            </div>
+                            <div class="input-node">
+                                <label>Immediate Choice Severance Action</label>
+                                <input type="text" id="in-dec-act" placeholder="e.g., Finalizing equipment spec lists tonight.">
+                            </div>
+                            <button class="submit-btn" onclick="runDecision()">Lock In Velocity</button>
+                        </div>
+                        <div class="app-card output-box" id="box-dec-out" style="background:#fafafa; border-color:#cbd5e1;">
+                            <h4>Status Tracker</h4>
+                            <p style="font-size:0.8rem; margin-top:0.4rem; color:var(--text-muted);">Awaiting choice variables.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-nac" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Neuro-Associative Conditioning</h1>
+                        <p>Rewire what your nervous system assigns pain and pleasure metrics to instead of exhausting raw willpower limits.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="stack-container">
+                            <div class="input-node">
+                                <label>Habit Loop to Terminate</label>
+                                <input type="text" id="in-nac-bad" placeholder="e.g., Analysis paralysis loops.">
+                            </div>
+                            <div class="input-node">
+                                <label>5-Year Projected Pain Anchor</label>
+                                <textarea id="in-nac-pain" rows="2" placeholder="What deep cost occurs if this loop persists?"></textarea>
+                            </div>
+                            <div class="input-node">
+                                <label>Immediate Execution Reward</label>
+                                <input type="text" id="in-nac-good" placeholder="e.g., Clean processing momentum.">
+                            </div>
+                            <button class="submit-btn" onclick="runNac()">Inject Interrupt Sequence</button>
+                        </div>
+                        <div class="app-card">
+                            <h4>Conditioning Index</h4>
+                            <div class="metric-bar" style="margin-top:0.5rem;">
+                                <div class="track-line"><div class="fill-line" id="nac-fill-bar" style="width: 25%"></div></div>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-muted);" id="nac-feedback-txt">Map coordinates to shift neural linkages.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-beliefs" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Belief Reprogramming Network</h1>
+                        <p>Beliefs are feeling structures of absolute certainty. Destabilize faulty assumptions to clear logic pipelines.</p>
+                    </div>
+                    <div class="stack-container">
+                        <div class="input-node">
+                            <label>Active Limiting Metric Assumption</label>
+                            <input type="text" id="in-bel-limit" placeholder="e.g., 'Complex technical systems require corporate teams.'">
+                        </div>
+                        <div class="input-node">
+                            <label>Logic Disruption Protocol</label>
+                            <textarea id="in-bel-disrupt" rows="2" placeholder="Where is this assumption fundamentally flawed? Identify past exceptions."></textarea>
+                        </div>
+                        <div class="input-node">
+                            <label>Empowering Core Alternative Axiom</label>
+                            <input type="text" id="in-bel-power" placeholder="e.g., 'I construct refined, highly efficient platforms independently.'">
+                        </div>
+                        <button class="submit-btn" style="align-self: flex-end;" onclick="runBelief()">Update Cognitive Assumptions</button>
+                    </div>
+                </div>
+
+                <div id="panel-state" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Emotional State Simulator</h1>
+                        <p>Manipulate your biological posture and linguistic filters to change available mental processing power instantly.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="app-card">
+                            <div class="stack-container">
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.25rem;">Physiology Model <span id="val-phys">50%</span></label>
+                                    <input type="range" class="range-slider" id="slider-phys" min="10" max="100" value="50" oninput="updateStateSim()">
+                                </div>
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.25rem;">Attention Filter <span id="val-focus">50%</span></label>
+                                    <input type="range" class="range-slider" id="slider-focus" min="10" max="100" value="50" oninput="updateStateSim()">
+                                </div>
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.25rem;">Linguistic Dialog <span id="val-lang">50%</span></label>
+                                    <input type="range" class="range-slider" id="slider-lang" min="10" max="100" value="50" oninput="updateStateSim()">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="app-card output-box" id="state-status-panel" style="background:#f8fafc;">
+                            <h4>Resulting State Chemistry</h4>
+                            <h2 style="font-family:serif; font-size:1.4rem; margin:0.4rem 0;" id="state-eval-title">Reactive Base</h2>
+                            <p style="font-size:0.8rem; color:var(--text-muted);" id="state-eval-desc">Physical variables limit systematic planning capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-values" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Values Hierarchy Sorter</h1>
+                        <p>Internal conflict sparks when target tasks clash with sub-conscious priority values. Re-arrange drivers.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="app-card">
+                            <h3>Priority Array</h3>
+                            <div class="stack-container" id="values-sorting-list">
+                                <div class="list-item"><span>1. Comfort & Security</span><div><button class="row-btn" onclick="shiftValue(0,-1)">▲</button><button class="row-btn" onclick="shiftValue(0,1)">▼</button></div></div>
+                                <div class="list-item"><span>2. Growth & Challenge</span><div><button class="row-btn" onclick="shiftValue(1,-1)">▲</button><button class="row-btn" onclick="shiftValue(1,1)">▼</button></div></div>
+                                <div class="list-item"><span>3. Significance & Impact</span><div><button class="row-btn" onclick="shiftValue(2,-1)">▲</button><button class="row-btn" onclick="shiftValue(2,1)">▼</button></div></div>
+                                <div class="list-item"><span>4. Legacy & System Contribution</span><div><button class="row-btn" onclick="shiftValue(3,-1)">▲</button><button class="row-btn" onclick="shiftValue(3,1)">▼</button></div></div>
+                            </div>
+                        </div>
+                        <div class="app-card output-box" style="background:#f8fafc;">
+                            <h4 style="color:var(--accent-indigo);">Behavioral Alignment Diagnosis</h4>
+                            <p style="font-size:0.8rem; margin-top:0.4rem; line-height:1.4;" id="values-analysis-txt">Awaiting ranking adjustments to execute baseline behavioral diagnosis patterns.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-rules" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Rules Assessment Engine</h1>
+                        <p>Rules dictate your "if-then" emotional conditions. Rigid parameters complicate internal consistency loops.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="stack-container">
+                            <div class="input-node">
+                                <label>Legacy Validation Rule Condition</label>
+                                <input type="text" id="in-rule-old" value="I must clear every strategic item perfectly to register successful execution.">
+                            </div>
+                            <div class="input-node">
+                                <label>Optimized Internal Alternative Blueprint</label>
+                                <input type="text" id="in-rule-new" placeholder="e.g., 'I feel successful whenever I capture data metrics and stay in motion.'">
+                            </div>
+                            <button class="submit-btn" onclick="runRules()">Remap Evaluation Thresholds</button>
+                        </div>
+                        <div class="app-card output-box" id="rules-feedback-card" style="background:#fafafa;">
+                            <h4>Flexibility Rating</h4>
+                            <h3 style="margin:0.2rem 0; color:var(--accent-crimson); font-size:1rem;">Rigid Boundaries</h3>
+                            <p style="font-size:0.75rem; color:var(--text-muted);">Current parameters rely too heavily on metrics beyond immediate tactical control layouts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-identity" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Identity Transformation Studio</h1>
+                        <p>The ultimate layer of structural behavior adjustment. You execute precisely based on who you believe you *are*.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="stack-container">
+                            <div class="input-node">
+                                <label>Legacy Subconscious Self-Label</label>
+                                <input type="text" id="in-id-old" placeholder="e.g., 'An over-analytical planner who delays deployment.'">
+                            </div>
+                            <div class="input-node">
+                                <label>Target Identity Signature Profile</label>
+                                <input type="text" id="in-id-new" placeholder="e.g., 'A precise, rapid infrastructure deployment architect.'">
+                            </div>
+                            <div class="input-node">
+                                <label>Micro-Action Daily Empirical Win</label>
+                                <input type="text" id="in-id-win" placeholder="e.g., Refreshing script logs and metrics first thing every single morning.">
+                            </div>
+                            <button class="submit-btn" onclick="runIdentity()">Upgrade Identity Blueprint</button>
+                        </div>
+                        <div class="app-card" style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                            <div style="font-size:0.7rem; text-transform:uppercase; color:var(--accent-sky); font-weight:600;">Integration Index</div>
+                            <div style="font-size:2rem; font-family:serif; margin:0.3rem 0; color:var(--text-dark);" id="identity-score-num">35%</div>
+                            <p style="font-size:0.75rem; color:var(--text-muted);">True shifts lock in place through sequential micro behavioral confirmations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-needs" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>The Six Human Needs Matrix</h1>
+                        <p>Analyze how your current systems distribute balance weights among core behavioral drivers.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="app-card">
+                            <div class="stack-container">
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.2rem;">Certainty <span id="lbl-n1">50</span></label>
+                                    <input type="range" class="range-slider" id="slider-n1" min="10" max="100" value="50" oninput="updateNeedsChart()">
+                                </div>
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.2rem;">Variety <span id="lbl-n2">60</span></label>
+                                    <input type="range" class="range-slider" id="slider-n2" min="10" max="100" value="60" oninput="updateNeedsChart()">
+                                </div>
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.2rem;">Significance <span id="lbl-n3">70</span></label>
+                                    <input type="range" class="range-slider" id="slider-n3" min="10" max="100" value="70" oninput="updateNeedsChart()">
+                                </div>
+                                <div>
+                                    <label style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.2rem;">Connection <span id="lbl-n4">80</span></label>
+                                    <input type="range" class="range-slider" id="slider-n4" min="10" max="100" value="80" oninput="updateNeedsChart()">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="app-card" style="display:flex; align-items:center; justify-content:center; min-height:220px;">
+                            <div style="max-width:220px; width:100%;"><canvas id="radarCanvas"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-goals" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Goal Architecture System</h1>
+                        <p>Goals are tools engineered to expand your operating capabilities, forcing a clear shift in target identity baselines.</p>
+                    </div>
+                    <div class="stack-container">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div class="input-node">
+                                <label>Milestone Objective Target</label>
+                                <input type="text" id="in-goal-name" placeholder="e.g., Complete university prep track milestones.">
+                            </div>
+                            <div class="input-node">
+                                <label>Timeline Constraint Layer</label>
+                                <select id="in-goal-time" style="color:var(--text-dark); background:none;">
+                                    <option value="6">6-Month Macro Target</option>
+                                    <option value="12">12-Month Alignment Target</option>
+                                    <option value="36">3-Year Vision Strategy</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-node">
+                            <label>The Emotional Imperative Core (Why is this a must?)</label>
+                            <textarea id="in-goal-imperative" rows="3" placeholder="Connect target outcomes directly with primary drivers to clear friction loops..."></textarea>
+                        </div>
+                        <button class="submit-btn" style="align-self: flex-start;" onclick="saveGoalMetrics()">Project Strategy Onto Timeline</button>
+                    </div>
+                </div>
+
+                <div id="panel-conditioning" class="panel-section">
+                    <div class="view-title-block">
+                        <h1>Conditioning Success Patterns</h1>
+                        <p>Success is an automated engineering pattern integrated cleanly directly inside your workspace environmental architecture design.</p>
+                    </div>
+                    <div class="interactive-split" style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+                        <div class="stack-container">
+                            <div class="input-node">
+                                <label>Daily Morning Prime Routing</label>
+                                <input type="text" id="in-pat-morning" value="10 minutes physical breathing adjustments + identity statement log reviews.">
+                            </div>
+                            <div class="input-node">
+                                <label>Environmental Isolation Change</label>
+                                <input type="text" id="in-pat-env" placeholder="e.g., Clean secondary application notifications completely out of field of vision.">
+                            </div>
+                            <button class="submit-btn" onclick="verifyHabitLoops()">Sync Environment Loops</button>
+                        </div>
+                        <div class="app-card output-box" id="box-habit-out" style="background:#fafafa; border-color:#cbd5e1;">
+                            <h4>System Coordination Index</h4>
+                            <h2 style="margin:0.25rem 0; font-family:serif; color:var(--text-dark);">65%</h2>
+                            <p style="font-size:0.75rem; color:var(--text-muted);">Workspace environment architecture coordinates standard safety parameters but requires isolation tuning.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+    //<![CDATA[
+        var selectedMode = "Standard";
+        var needsChartObj = null;
+        var appValuesList = [
+            { id: 'comfort', name: 'Comfort & Security' },
+            { id: 'growth', name: 'Growth & Challenge' },
+            { id: 'significance', name: 'Significance & Impact' },
+            { id: 'contribution', name: 'Legacy & System Contribution' }
+        ];
+
+        function startApp(profileName) {
+            selectedMode = profileName;
+            document.getElementById('state-tag').innerText = profileName;
+
+            var titleEl = document.getElementById('panel-header-title');
+            var dirEl = document.getElementById('core-directive-txt');
+
+            if (profileName === 'Stuck') {
+                titleEl.innerText = "Breakout Core Engine Active";
+                dirEl.innerText = "Focus: Terminate repetitive choice hesitation through immediate physical state adjustment patterns.";
+                setLineScore('nac', 40); setLineScore('identity', 25); setLineScore('state', 45);
+            } else if (profileName === 'Burned Out') {
+                titleEl.innerText = "Biological Restoration Matrix";
+                dirEl.innerText = "Focus: Drop validation boundaries and realign rule baselines to allow prompt neural reset sequences.";
+                setLineScore('nac', 30); setLineScore('identity', 40); setLineScore('state', 20);
+            } else if (profileName === 'Building Discipline') {
+                titleEl.innerText = "Performance Engineering Center";
+                dirEl.innerText = "Focus: Maximize feedback loop speed and enforce strict environmental isolation rules.";
+                setLineScore('nac', 65); setLineScore('identity', 50); setLineScore('state', 60);
+            } else {
+                titleEl.innerText = "Identity Overhaul Center";
+                dirEl.innerText = "Focus: Dismantle faulty past data references and construct clear infrastructure metrics for your future self blueprint.";
+                setLineScore('nac', 45); setLineScore('identity', 15); setLineScore('state', 50);
+            }
+
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('app-workspace').style.display = 'block';
+            
+            initNeedsRadarChart();
+            runValuesEval();
+        }
+
+        function setLineScore(id, val) {
+            document.getElementById('txt-' + id).innerText = val + "%";
+            document.getElementById('line-snad' ? 'line-' + id : 'line-' + id).style.width = val + "%";
+        }
+
+        function goView(panelId, clickTarget) {
+            var sections = document.getElementsByClassName('panel-section');
+            for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
+            
+            var links = document.getElementsByClassName('menu-link');
+            for (var j = 0; j < links.length; j++) { links[j].classList.remove('active'); }
+
+            document.getElementById('panel-' + panelId).classList.add('active');
+            clickTarget.classList.add('active');
+
+            if (panelId === 'needs' && needsChartObj) { needsChartObj.update(); }
+        }
+
+        function runDecision() {
+            var d1 = document.getElementById('in-dec-title').value;
+            var d2 = document.getElementById('in-dec-act').value;
+            if(!d1 || !d2) return alert("Verify target parameters.");
+            document.getElementById('box-dec-out').innerHTML = '<h4 style="color:var(--accent-indigo);">Velocity Locked In</h4><p style="font-size:0.75rem; margin-top:0.3rem;">Target execution step verified cleanly. Execution path baseline online.</p>';
+            setLineScore('nac', 75);
+        }
+
+        function runNac() {
+            if(!document.getElementById('in-nac-bad').value) return alert("Pinpoint a system pattern.");
+            document.getElementById('nac-fill-bar').style.width = "100%";
+            document.getElementById('nac-feedback-txt').innerHTML = "<strong>System Interrupt Injected!</strong> Avoidance sequence broken cleanly.";
+            setLineScore('nac', 90);
+        }
+
+        function runBelief() {
+            if(!document.getElementById('in-bel-power').value) return alert("Populate alternative blueprint fields.");
+            alert("Cognitive Assumptions Overwritten Successfully inside Current Profile Matrix.");
+            setLineScore('identity', 60);
+        }
+
+        function updateStateSim() {
+            var p = parseInt(document.getElementById('slider-phys').value);
+            var f = parseInt(document.getElementById('slider-focus').value);
+            var l = parseInt(document.getElementById('slider-lang').value);
+
+            document.getElementById('val-phys').innerText = p + "%";
+            document.getElementById('val-focus').innerText = f + "%";
+            document.getElementById('val-lang').innerText = l + "%";
+
+            var mean = (p + f + l) / 3;
+            var tBox = document.getElementById('state-eval-title');
+            var dBox = document.getElementById('state-eval-desc');
+
+            if (mean < 45) {
+                tBox.innerText = "State Parameter: Reactive Mode";
+                dBox.innerText = "Fatigue parameters verified. High capacity processing steps restricted.";
+            } else if (mean >= 45 && mean < 75) {
+                tBox.innerText = "State Parameter: Analytical Control";
+                dBox.innerText = "Standard execution channels open. Action pace metrics constrained by processing overanalysis.";
+            } else {
+                tBox.innerText = "State Parameter: Peak Absolute Certainty";
+                dBox.innerText = "Friction boundaries clear. Strategic infrastructure metrics execute at maximum processing speed.";
+                setLineScore('state', 95);
+            }
+        }
+
+        function buildValuesUI() {
+            var container = document.getElementById('values-sorting-list');
+            container.innerHTML = '';
+            appValuesList.forEach(function(item, idx) {
+                container.innerHTML += '<div class="list-item"><span><strong>' + (idx + 1) + '.</strong> ' + item.name + '</span><div>' +
+                    '<button class="row-btn" onclick="shiftValue(' + idx + ',-1)">▲</button>' +
+                    '<button class="row-btn" onclick="shiftValue(' + idx + ',1)">▼</button>' +
+                    '</div></div>';
+            });
+            runValuesEval();
+        }
+
+        function shiftValue(idx, dir) {
+            var targetIdx = idx + dir;
+            if (targetIdx < 0 || targetIdx >= appValuesList.length) return;
+            var holder = appValuesList[idx];
+            appValuesList[idx] = appValuesList[targetIdx];
+            appValuesList[targetIdx] = holder;
+            buildValuesUI();
+        }
+
+        function runValuesEval() {
+            var label = appValuesList[0].id;
+            var box = document.getElementById('values-analysis-txt');
+            if (label === 'comfort') {
+                box.innerHTML = "<strong>Diagnosis: Defensive Safety Bias.</strong> Subconscious parameters favor security layers, automatically introducing micro task evasion loops whenever complexity anomalies scale upward.";
+            } else {
+                box.innerHTML = "<strong>Diagnosis: High Growth Blueprint.</strong> Structural layout values focus directly on capacity scaling metrics. System processes resistance metrics as pure target analytics.";
+            }
+        }
+
+        function runRules() {
+            if(!document.getElementById('in-rule-new').value) return alert("Verify target configuration fields.");
+            document.getElementById('rules-feedback-card').innerHTML = '<h4 style="color:#16a34a;">Evaluation Thresholds Updated Successfully</h4>';
+        }
+
+        function runIdentity() {
+            if(!document.getElementById('in-id-new').value) return alert("Enter target confirmation criteria metrics.");
+            document.getElementById('identity-score-num').innerText = "85%";
+            setLineScore('identity', 85);
+        }
+
+        function initNeedsRadarChart() {
+            var canvasCtx = document.getElementById('radarCanvas').getContext('2d');
+            needsChartObj = new Chart(canvasCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Certainty', 'Variety', 'Significance', 'Connection', 'Growth', 'Contribution'],
+                    datasets: [{
+                        data: [50, 60, 70, 80, 75, 70],
+                        backgroundColor: 'rgba(79, 70, 229, 0.08)',
+                        borderColor: '#4f46e5',
+                        borderWidth: 1.5,
+                        pointBackgroundColor: '#e11d48'
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        r: {
+                            grid: { color: '#e2e8f0' },
+                            angleLines: { color: '#e2e8f0' },
+                            pointLabels: { color: '#64748b', font: { size: 9 } },
+                            ticks: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateNeedsChart() {
+            var n1 = parseInt(document.getElementById('slider-n1').value);
+            var n2 = parseInt(document.getElementById('slider-n2').value);
+            var n3 = parseInt(document.getElementById('slider-n3').value);
+            var n4 = parseInt(document.getElementById('slider-n4').value);
+
+            document.getElementById('lbl-n1').innerText = n1;
+            document.getElementById('lbl-n2').innerText = n2;
+            document.getElementById('lbl-n3').innerText = n3;
+            document.getElementById('lbl-n4').innerText = n4;
+
+            if (needsChartObj) {
+                needsChartObj.data.datasets[0].data = [n1, n2, n3, n4, 80, 75];
+                needsChartObj.update();
+            }
+        }
+
+        function saveGoalMetrics() {
+            if(!document.getElementById('in-goal-name').value) return alert("Please fill objective goals path inputs.");
+            alert("Goal Matrix Settings Saved Successfully inside Core System Profile.");
+        }
+
+        function verifyHabitLoops() {
+            document.getElementById('box-habit-out').innerHTML = '<h4 style="color:#16a34a;">Environmental Isolation Sync Verified</h4>';
+        }
+    //]]>
+    </script>
+</div>
